@@ -2,10 +2,19 @@ from django import forms
 from main.models import Users, Products
 
 class LoginForm(forms.Form):
-    email = forms.EmailField(label='Почта')
+    email = forms.EmailField(
+        label='Почта',
+        widget=forms.EmailInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'example@mail.com',
+        }),
+    )
     password = forms.CharField(
         label='Пароль',
-        widget=forms.PasswordInput,
+        widget=forms.PasswordInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Введите пароль',
+        }),
         )
     
     def clean(self):

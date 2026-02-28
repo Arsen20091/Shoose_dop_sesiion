@@ -3,6 +3,7 @@
 {% block content %}
 
 <div class="container">
+    <!-- Панель фильтрации доступна сотрудникам (менеджер/админ) -->
     {% if is_manager or is_admin %}
         <div class="filters">
             <h3>Фильтры и поиск</h3>
@@ -43,6 +44,7 @@
         <a href="{% url 'main_product_add' %}" class="btn btn-success">Добавить товар</a>
     </div>
     {% endif %}
+    <!-- Карточки товаров визуально подсвечиваются по остаткам/скидке -->
     <div class="products-list">
         {% for product in products %}
         <div class="product-card {% if product.storage_count == 0 %}out-of-stock{% elif product.current_discount > 15 %}discount-high{% endif %}">
@@ -106,6 +108,7 @@
 </div>
 {% if is_manager or is_admin %}
 <script>
+    // Собираем параметры фильтра и перезагружаем список через query-string.
     function applyFilters() {
         const search = document.getElementById('search-input').value;
         const provider = document.getElementById('provider-select').value;
@@ -113,7 +116,7 @@
         
         window.location.href = `{% url 'main_product_list' %}?search=${encodeURIComponent(search)}&provider=${provider}&sort=${sort}`;
     }
-    
+
 
     document.addEventListener('DOMContentLoaded', function() {
         const searchInput = document.getElementById('search-input');
@@ -121,10 +124,11 @@
         const sortSelect = document.getElementById('sort-select');
         
         let timeout = null;
-        
+
         if (searchInput) {
             searchInput.addEventListener('input', function() {
                 clearTimeout(timeout);
+                // Debounce: не отправляем запрос на каждый символ мгновенно.
                 timeout = setTimeout(applyFilters, 500);
             });
         }

@@ -18,11 +18,13 @@
             </ul>
         {% endif %}
         
+        <!-- Рендерим поля формы циклом, чтобы не дублировать разметку -->
         {% for field in form %}
             <div class="form-group">
                 {{ field.label_tag }}
                 
                 {% if field.name == 'img_path' and edit_mode and product.img_path %}
+                    <!-- В режиме редактирования показываем текущее изображение -->
                     <div style="margin-bottom: 10px;">
                         <p>Текущее изображение:</p>
                         <img src="{{ MEDIA_URL }}{{ product.img_path }}" alt="Текущее фото" style="max-width: 200px; max-height: 200px;">

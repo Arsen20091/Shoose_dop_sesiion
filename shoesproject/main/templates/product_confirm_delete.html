@@ -8,6 +8,7 @@
     <h2>Удаление товара</h2>
     
     <div class="delete-container">
+        <!-- Блокируем удаление, если товар уже участвует в заказах -->
         {% if in_orders %}
             <div class="delete-warning">
                 Невозможно удалить товар "{{ product.article }}"
